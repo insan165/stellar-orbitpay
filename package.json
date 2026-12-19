@@ -1,0 +1,17 @@
+{
+  "name": "orbitpay",
+  "version": "0.1.0",
+  "description": "OrbitPay — AI agent payroll for creators on Stellar",
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/demo.mjs",
+    "agent": "node agent/verifier.mjs",
+    "web": "node scripts/serve.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

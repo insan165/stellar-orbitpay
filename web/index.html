@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OrbitPay — AI agent payroll for creators on Stellar</title>
+<style>
+  :root { --bg:#0b1020; --card:#141b33; --ink:#eef1ff; --mut:#9aa6d6; --acc:#f5c542; --ok:#3ddc97; --line:#26305a; }
+  * { box-sizing:border-box; } body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:28px 20px 8px; max-width:980px; margin:auto; }
+  h1 { margin:0; font-size:34px; } h1 span { color:var(--acc); }
+  .sub { color:var(--mut); max-width:720px; line-height:1.5; }
+  .badge { display:inline-block; border:1px solid var(--acc); color:var(--acc); border-radius:999px; padding:2px 10px; font-size:12px; }
+  main { max-width:980px; margin:auto; padding:16px 20px 48px; display:grid; gap:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; }
+  .card h2 { margin:0 0 10px; font-size:17px; } .mut { color:var(--mut); font-size:13px; word-break:break-all; }
+  .big { font-size:26px; font-weight:700; } a { color:var(--acc); }
+  label { display:block; font-size:13px; color:var(--mut); margin:10px 0 4px; }
+  input { width:100%; padding:9px 11px; border-radius:9px; border:1px solid var(--line); background:#0d1330; color:var(--ink); }
+  button { margin-top:12px; background:var(--acc); color:#191204; border:0; border-radius:10px; padding:10px 16px; font-weight:700; cursor:pointer; }
+  button.ghost { background:transparent; color:var(--acc); border:1px solid var(--acc); }
+  .camp { border-top:1px solid var(--line); padding:12px 0; } .camp:first-of-type { border-top:0; }
+  .status { font-size:12px; border-radius:999px; padding:2px 9px; border:1px solid var(--line); }
+  .status.Released { color:var(--ok); border-color:var(--ok); }
+  #log { white-space:pre-wrap; font:12px ui-monospace,monospace; color:var(--mut); max-height:220px; overflow:auto; }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">Stellar testnet demo</span>
+  <h1>Orbit<span>Pay</span></h1>
+  <p class="sub">AI agent payroll for creators. A sponsor escrows a milestone in a Soroban
+  contract; the creator submits proof of work; the OrbitPay verifier agent checks it and
+  releases payment on Stellar in seconds — no invoices, no 30-day waits, no wire fees.</p>
+  <p class="mut" id="contractLine">loading contract…</p>
+</header>
+<main>
+  <section class="grid">
+    <div class="card"><h2>Sponsor</h2><div class="big" id="balSponsor">–</div><p class="mut" id="pkSponsor"></p></div>
+    <div class="card"><h2>Creator</h2><div class="big" id="balCreator">–</div><p class="mut" id="pkCreator"></p></div>
+    <div class="card"><h2>Verifier agent</h2><div class="big" id="balAgent">–</div><p class="mut" id="pkAgent"></p></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Create milestone (sponsor)</h2>
+      <label>Title</label><input id="fTitle" value="Launch reel for OrbitPay">
+      <label>Required hashtag</label><input id="fTag" value="#OrbitPayDemo">
+      <label>Amount (XLM, testnet)</label><input id="fAmount" type="number" value="25">
+      <label>Deadline (days)</label><input id="fDays" type="number" value="7">
+      <button id="btnCreate">Fund escrow</button>
+      <p class="mut">Demo mode signs with the local testnet sponsor key. With Freighter
+      installed you can connect your own testnet wallet instead.</p>
+      <button class="ghost" id="btnFreighter">Connect Freighter</button>
+      <p class="mut" id="freighterState"></p>
+    </div>
+    <div class="card">
+      <h2>Submit proof (creator)</h2>
+      <label>Campaign id</label><input id="fId" type="number" value="0">
+      <label>Proof (post link + hashtag)</label>
+      <input id="fProof" value="https://x.com/nathanmy5321/status/2133759081261519292 #OrbitPayDemo">
+      <button id="btnSubmit">Submit proof</button>
+      <button class="ghost" id="btnAgent">Run verifier agent</button>
+      <p class="mut">The agent checks: valid https link, required hashtag, before deadline.
+      Pass = approve_release on-chain, escrow pays the creator.</p>
+    </div>
+  </section>
+
+  <section class="card"><h2>Campaigns on-chain</h2><div id="campaigns">loading…</div></section>
+  <section class="card"><h2>Activity</h2><div id="log"></div></section>
+</main>
+<script type="module" src="/app.bundle.js"></script>
+</body>
+</html>

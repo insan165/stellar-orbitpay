@@ -1,0 +1,4 @@
+node_modules/
+.demo-keys.json
+.stellar-bin
+contracts/orbitpay/target/
