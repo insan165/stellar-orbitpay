@@ -4,7 +4,7 @@
 
 **Track:** Open / payments + AI agents (pick the closest track in the form)
 
-**GitHub repo:** `<paste public repo URL after pushing>`
+**GitHub repo:** https://github.com/insan165/stellar-orbitpay
 
 **Demo video:** `<optional — record npm run demo + dashboard, paste link>`
 
@@ -38,6 +38,6 @@ the decision anchored on-chain.
 
 ## Checklist before submitting (deadline 30 Dec 2026, 03:00 WIB)
 
-- [ ] Push this repo to a public GitHub repo, paste URL above
+- [x] Push this repo to a public GitHub repo, paste URL above
 - [ ] Optional: record a 60–90s demo video, paste link above
-- [ ] Submit on DoraHacks with title/description/track above
+- [x] Submit on DoraHacks with title/description/track above (submitted before 28 Dec 2026 check; deadline 30 Dec 03:00 WIB)
